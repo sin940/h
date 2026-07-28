@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>나눔과행복병원 - 스마트 병동 현황 및 데이터 관제 시스템</title>
+  <meta name="description" content="나눔과행복병원 병동 현황, 회복기 재활 환자 관리, 외래평균 및 실시간 마감 자동화 대시보드">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand-section">
+        <div class="brand-logo">H</div>
+        <div class="brand-info">
+          <h1>나눔과행복병원 <span class="subtitle">스마트 관제 시스템 v3.9</span></h1>
+          <div class="sync-status" id="syncStatus">
+            <span class="pulse-dot"></span>
+            <span>데이터 동기화 완료</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="환자명, 병실, 주치의, 진단명 검색..." oninput="handleSearch(this.value)">
+        </div>
+
+        <select class="select-filter" id="autoSyncIntervalSelect" onchange="handleAutoIntervalChange(this.value)">
+          <option value="30">⏱️ 30초 주기 수집</option>
+          <option value="60" selected>⏱️ 1분 주기 수집</option>
+          <option value="180">⏱️ 3분 주기 수집</option>
+          <option value="300">⏱️ 5분 주기 수집</option>
+        </select>
+
+        <button class="btn-icon" onclick="syncAllSheets()">
+          <span>🔄 즉시 축적 수집</span>
+          <span id="autoSyncCountdown" style="font-size: 11px; color: var(--text-muted);">60초 후</span>
+        </button>
+
+        <button class="btn-icon" id="themeToggleBtn" onclick="toggleTheme()">
+          ☀️ 라이트 모드
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI Header Bar -->
+  <section class="kpi-bar">
+    <div id="kpiContainer"></div>
+  </section>
+
+  <!-- Navigation Tabs Wrapper -->
+  <nav class="nav-tabs-wrapper">
+    <div class="nav-tabs-container" id="navTabsContainer"></div>
+  </nav>
+
+  <!-- Main Content View Area -->
+  <main id="mainContentArea" class="app-main">
+    <!-- Rendered dynamically by app.js -->
+  </main>
+
+  <!-- Patient Details Modal Backdrop -->
+  <div class="modal-backdrop" id="patientModal" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3>📋 환자 상세 정보 및 경과 기록</h3>
+        <button class="btn-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="patientModalBody"></div>
+    </div>
+  </div>
+
+  <script src="preset_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
